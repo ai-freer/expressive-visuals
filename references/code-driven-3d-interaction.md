@@ -30,7 +30,9 @@ Someone might miss the handle, lose control of it, or turn it successfully and m
 - **Access.** Focusable turn controls can share the same angle with pointer input. A reduced-motion presentation can keep the positional change that explains the mechanism while dropping automatic spins or camera sweeps.
 - **Interpretation.** A moving index mark can make the dwell legible. A larger hit area would do little for this particular problem. If the response feels late, time to the first effective input may help locate the delay.
 
-A 3D exhibit adds another choice. Should the glass in front of a lid intercept a visitor’s touch? A Three.js [raycaster](https://threejs.org/docs/pages/Raycaster.html) can use the active camera and normalized pointer coordinates within the canvas viewport to return intersections nearest first. The glass might be the first hit. Whether it blocks selection depends on the experience.
+## Why does a tap select the wrong object?
+
+A consistent offset suggests a coordinate mismatch. Three.js’s [raycaster](https://threejs.org/docs/pages/Raycaster.html) takes normalized device coordinates relative to the active viewport in `setFromCamera` and reports hits nearest first in `intersectObjects`. If a glass panel in front of a lid gets the first hit, the question is whether the exhibit should let the visitor select through the glass.
 
 ## What happens halfway through?
 
@@ -40,9 +42,11 @@ A crank may need only a redraw when its angle changes. If an intermittent glitch
 
 ### When timing changes the outcome
 
-For a controlled replay, the same initial state, inputs at the same simulation steps, and the same stopping step make runs comparable. A live loop advancing during a manually stepped test can add unexpected updates. One example of useful debugging hooks is Guizang’s linked build, which exposes `window.G.press` and `window.G.step` and accepts `?stage=boss` to select a starting situation.
+**Replay.** The same initial state, inputs at the same simulation steps, and the same stopping step make runs comparable. A live loop advancing during a manually stepped test can add unexpected updates.
 
-In a real-time game, different outcomes at two render rates can point to a need for a fixed simulation step with bounded elapsed time and catch-up work. Stuck movement after focus loss can come from held inputs. A jump on return can come from accumulated time during a pause. Where look controls or audio depend on a user gesture, re-entry can reveal lost control or missing or doubled sound.
+**Frame rate.** If the same input produces different outcomes at two render rates, a fixed simulation step with bounded elapsed time and catch-up work may help.
+
+**Focus loss.** A missed key release can leave movement active. Clearing held inputs on blur prevents that. A jump on return can come from simulating time spent paused. Re-entry can also reveal lost camera control or doubled sound.
 
 Replay can check a rule. Operating the piece on its intended device can reveal how it feels. Observing a first encounter can tell you what that viewer actually noticed. Each supports a different claim.
 

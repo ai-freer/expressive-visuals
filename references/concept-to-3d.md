@@ -18,7 +18,7 @@ The supplied records may already settle the question. If a gap matters, the most
 | Where does a historic pavilion’s eave meet its support? | A measured plan for the column spacing and a section from a conservation survey for the joint. | A design drawing can differ from the building as it stood on the target date. An as-built survey or dated site photos can clarify. |
 | Where does a path cross a headland? | A mapping agency’s contours or elevation grid for relief and dated aerial imagery for the path and shoreline. | Coordinate system, elevation datum, date, and resolution affect alignment. A grid that resolves the ridge may miss a narrow path. |
 
-For traceable dimensions, a source link with the page, drawing, or dataset identifier, units, and measurement endpoints makes later disagreements easier to resolve. Apparent conflicts often involve a different variant, date, or definition. A comparable pavilion can suggest a possible joint. Its measurements remain estimates for this one. Adjustable parameters can keep such assumptions inexpensive to revisit.
+A source link, page or drawing number, units, and measurement endpoints make a dimension traceable. Apparent conflicts often involve a different variant, date, or definition. A comparable pavilion can suggest a joint. Any dimension borrowed from it is an estimate for this building and should be labeled as such.
 
 ## Why do several parts look wrong together?
 
@@ -56,7 +56,9 @@ A coherent style can have several local treatments. Hard edges may explain const
 
 A comparison earns its cost when plausible explanations suggest different next edits. For example, fixed lighting helps compare pigment patterns. A grazing view or moving light can help distinguish pigment from relief. Stable random samples in unchanged regions make procedural edits easier to interpret. Several independent repairs can share an iteration. Changing several variables together tells you about their combined effect.
 
-If an edit seems invisible, occlusion, fog, or compositing may be hiding it. Repeated adjustments that undo each other can point to an earlier cause. Local brightening and global grading can compound, and several softening passes can erase useful edges. Stronger gradients might reflect either clearer form or more noise. Matching value distributions says little about where light and dark occur. Numerical comparisons are most informative across regions with corresponding visual roles.
+**When tuning stalls**, what observation would rule out the current explanation? If a roof still looks heavy with the fog off, more adjustments to fog alone are unlikely to help. Occlusion or compositing can also hide an edit. Local brightening and global grading can compound, and several softening passes can erase useful edges.
+
+**When a metric improves**, stronger gradients might reflect either clearer form or more noise. Matching value distributions says little about where light and dark occur. Comparisons are most informative across regions with corresponding visual roles.
 
 ### Did a fix introduce a regression?
 
@@ -66,6 +68,8 @@ A diagnostic view isolates a cause. The full image with the intended materials a
 
 ### How far does the evidence reach?
 
-A matching skyline from one lookout leaves the ridge elevation uncertain. A survey can establish the elevation while the view still reads poorly. When concept pixels are sampled, projected, or extended, their contribution affects what the resemblance demonstrates about independently built geometry. Claims about editability or play depend on the working project.
+- **Dimensions.** A matching skyline from one lookout leaves the ridge elevation uncertain. A survey can establish the elevation while the view still reads poorly.
+- **Geometry.** Projecting concept art onto a surface can reproduce the opening frame. That match alone establishes neither the depth nor the shape behind the image. A side view or section can reveal what the geometry contributes.
+- **Behavior.** A still or a file list cannot establish editability or playability. Trying the promised edit or action in the working project tests that claim.
 
 Related questions include [how to represent the form in code](code-driven-3d.md) and [what the viewer can discover by moving](code-driven-3d-interaction.md).

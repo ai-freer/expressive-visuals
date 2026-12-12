@@ -1,6 +1,6 @@
 # Creative prompts
 
-These questions can spark an idea or serve as a checklist when something feels unresolved. Adapt them, contradict them, or follow a question of your own.
+The headings alone can serve as a quick checklist. Adapt any question, challenge its premise, or follow one of your own.
 
 ## What in the material is worth conveying?
 
@@ -8,7 +8,7 @@ Whose choices, relationships, or losses matter here? What does the source take f
 
 ## Where could the viewer enter?
 
-An episode, a gesture, a spatial relationship, a process, or an absence can carry an idea. A worn patch of floor in front of a closed counter might tell us something about years of waiting. What might a direct depiction, a distillation, a recombination, or a symbol make possible for this audience?
+An episode, a gesture, a spatial relationship, a process, or an absence can carry an idea. What might a direct depiction, a distillation, a recombination, or a symbol make possible for this audience?
 
 ## What changes across a series?
 
@@ -20,7 +20,9 @@ How do shape, shadow, color, surface, sound, and movement give this work a chara
 
 ## What makes this world tangible?
 
-How do distance, scale, density, and silhouette let us sense a relationship? Where do gaze, posture, contact, and load tell us who supports whom? What emits light, what reflects it, and how do local highlights sit within the larger shapes of light and dark? What does wear suggest about touch and history? A small delay as a coat settles can give a body weight.
+**Scale and contact.** How do silhouette, scale, and spacing suggest a relationship? Where do posture and contact reveal who bears the weight? A small delay as a coat settles can give a body weight.
+
+**Light and surface.** What emits light, what reflects it, and how do highlights sit within the larger shapes of light and dark? What does wear suggest about touch and history?
 
 ## What is in the air?
 
@@ -32,7 +34,7 @@ Where is attention free to wander? What rewards looking closely? A relationship 
 
 ## Where does the work place the viewer?
 
-Who gets to approach, look down, turn away, or act? What does a change in eye height, distance, perspective, framing, or control do to that relationship? What does the camera withhold? When does it yield to the viewer? A page can make a reader complicit simply by letting them decide when to reveal a name.
+How do eye height, distance, framing, and control shape the viewer’s role? A camera lingering on a platform lets us notice someone still waiting. Leaving with the train puts us on the other side of that parting. On a page, deciding when to reveal a name can make a reader complicit.
 
 ## How does feeling develop in time?
 
@@ -40,7 +42,7 @@ How do speed, deformation, repetition, pauses, stillness, or abrupt cuts shape t
 
 ## What gives a reference its power?
 
-What did its maker select, leave out, or arrange for the viewer to discover? Which effect depends on that particular subject or medium? Which trade-offs would matter here? An image offered as inspiration leaves room for an entirely different composition. An approved frame may fix the composition while leaving the method open.
+What did its maker select, leave out, or arrange for the viewer to discover? Which effect depends on that particular subject or medium? How might a different composition or technique create a similar effect here?
 
 ## What does the work actually convey?
 

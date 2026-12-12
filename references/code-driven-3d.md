@@ -51,9 +51,11 @@ On a turning pot under fixed light, a painted motif stays on the clay while a hi
 
 ## What is the light telling us?
 
-**A fold looks flat.** If the depth is uncertain, a grazing light moving across the fold can distinguish fixed pigment from changing shading. A traveling highlight can come from a normal or bump map on a flat mesh. Disabling the maps or inspecting a section or silhouette helps isolate the actual shape. Saturated color may hide a poor profile that a plain material reveals. An unexpected tonal shift can also come from [color-space handling](https://threejs.org/manual/pages/color-management.html). Color textures and roughness or normal data have different roles, and lighting adjustments cannot undo a duplicated display conversion.
+**A fold looks flat.** A moving grazing light can distinguish fixed pigment from changing shading. A traveling highlight can come from a normal or bump map on a flat mesh. Disabling the maps or inspecting a section or silhouette helps isolate the actual shape.
 
-**A pale rim disappears.** A broad reflection can describe a pot’s shoulder beautifully. A small bevel gives that reflection room to turn, while a dark card can give it contrast. Trying them separately can show which is missing. With a fixed environment map, a card affects the reflection only if it contributes to the captured environment. A visible plane alone may have no effect. A prefiltered environment such as one produced by Three.js’s `PMREMGenerator` provides reflections at different roughness levels.
+**Colors look washed out.** In Three.js, sRGB color textures use `SRGBColorSpace`. Normal and roughness maps usually use `NoColorSpace`. If the [display conversion](https://threejs.org/manual/pages/color-management.html) runs twice, changing the lights leaves that error in place.
+
+**A pale rim disappears.** A bevel gives a reflection room to turn. A dark card can give it contrast. For reflections drawn solely from a fixed environment map, the card has to appear in the map itself. Adding it to the scene leaves the map unchanged. Three.js’s `PMREMGenerator` prefilters the environment for different roughness levels.
 
 **A bright seam divides sea and sky.** The sky and water reflection may be using different fog or horizon colors. [Tidewright](https://claude.ai/artifact/JTgyEMn7sn1q2riWrMb7D4) uses custom WebGL2. Its simplified reflection can meet the sky through a common horizon color. Different Three.js materials can share that color too.
 
@@ -63,7 +65,7 @@ On a turning pot under fixed light, a painted motif stays on the clay while a hi
 
 A lamp near the edge of a boat can give the foreground scale. On its centerline it might hide the bridge the viewer is approaching. The frames around a reveal and the movement between them explain different aspects of the composition. Across a cut, a familiar landmark or heading can help preserve orientation when that matters.
 
-A hand can follow the handle of an animated oar. The blade’s position relative to the water determines when a disturbance begins. Sampling the same wave shape and time for rendering and contact keeps the blade on the visible surface. Shortening a stroke can expose a ripple that starts on schedule while the blade is still in the air. When the viewer can take the oar, [stopping or reversing](code-driven-3d-interaction.md#what-happens-halfway-through) can reveal which effects need to continue independently.
+A hand can follow the handle of an animated oar. Sampling the same wave shape and time for rendering and contact lets a ripple start where the blade enters the water. Shortening a stroke can expose a ripple that starts on schedule while the blade is still in the air. When the viewer can take the oar, [stopping or reversing](code-driven-3d-interaction.md#what-happens-halfway-through) can reveal which effects need to continue independently.
 
 ## Which comparison would help with a revision?
 
@@ -79,7 +81,7 @@ If the outside contour fits but the matte opening is too narrow, widening only t
 
 For composition, frames looking the same way at the same distance along a path can reveal a change of shape. For timing, a useful cue might be the first glimpse of the summit above the canopy. If it moves from 8 m to 11 m, the reveal comes later at the same speed even if the two frames look alike. Watching at the intended pace reveals the length of the pause and any flicker.
 
-A saved path may suffice for a static grove. If wind or input changes the view, the relevant starting state, seed, input steps, and elapsed simulation time make the comparison reproducible. One possible capture point is after 120 updates of 1/60 s. Saltline’s object previews and benchmark route are examples for scenes that warrant that precision.
+A saved path may suffice for a static grove. With wind or player input, matching the seed, elapsed simulation time, and [timing of inputs](code-driven-3d-interaction.md#when-timing-changes-the-outcome) helps separate the edit from changes in motion.
 
 ### Would another representation make revision easier?
 
@@ -98,7 +100,8 @@ A vessel under a fixed camera can render only when something changes. A guided t
 | Uneven motion | On the intended device, the same route at fixed quality and resolution makes median and tail frame times (p95 or p99) and the location of spikes comparable. Headless captures may use software rendering. With adaptive quality, the actual resolution matters. |
 | Expensive reflection | Halving both target dimensions quarters the pixels while retaining scene submission and vertex work. If that helps, reflection, transparency, fog, or post passes merit attention. Other possible limits include simulation, draw submission, synchronization, and the display’s frame cap. |
 | A hitch on first approach | Differences between the first and second pass can point to generation, shader compilation, or upload costs. Separate timings can identify which one. |
-| Costs rise after restarts | Growing resource counts, repeated effects, or doubled audio suggest ownership or listener issues. Removing a mesh alone does not [free its GPU resources](https://threejs.org/manual/pages/how-to-dispose-of-objects.html). Texture dimensions, mip chains, and render targets matter. A 1024² RGBA8 texture uses 4 MiB before mipmaps. |
+| High texture memory | A 1024² RGBA8 texture uses 4 MiB before mipmaps. Texture dimensions, mip chains, and render targets all contribute. |
+| Costs rise after restarts | Growing resource counts or doubled audio suggest ownership or listener issues. Removing a mesh leaves its geometry and material allocated. In Three.js, the application calls [`dispose()`](https://threejs.org/manual/pages/how-to-dispose-of-objects.html) on each geometry, material, and texture after its last use. |
 
 ### What needs to travel?
 

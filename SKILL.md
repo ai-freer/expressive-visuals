@@ -2,7 +2,7 @@
 name: expressive-visuals
 description: Creative guidance for conceiving, making, improving, or reviewing work whose visual or experiential qualities matter, including images, animation, film, web pages, interactive pieces, and 3D models or scenes. Also useful for code-driven 3D, reconstructing a subject from concept art or real-world records, and diagnosing visual mismatches. Usually unnecessary for routine UI maintenance or purely technical fixes.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Expressive Visuals
@@ -13,11 +13,11 @@ Trust your judgment. Let the user’s purpose, audience, and constraints guide y
 
 ## Content, form, and the viewer
 
-A station platform empties. A fixed shot that lasts a few seconds longer than expected gives us time to notice someone still waiting. A camera that leaves with the train puts us on the other side of that parting. The act of looking can carry as much meaning as the subject.
+Where viewers stand, what they can change, and when they notice something can carry as much meaning as the subject itself.
 
 *Expressiveness* is the power of form to make a quality, relationship, or tension perceptible. *Yijing* (意境) is the sense of a world or situation that emerges from what is shown, how we encounter it, and what stays with us. It can include the sudden pleasure of grasping how a mechanism works.
 
-Yan Fu’s **信达雅** (fidelity, clarity, elegance) offers three questions to borrow from translation. What deserves fidelity here? What should become legible, to whom, and when? What gives the form its particular force? Ambiguity, friction, excess, or a deliberately unfinished gesture can be exactly right.
+Yan Fu’s **信达雅** (fidelity, clarity, elegance) offers three questions to borrow from translation. What deserves fidelity here? What should become legible, to whom, and when? What gives the form its particular force? Here, *elegance* lies in how well the form fits the work, however rough or refined.
 
 ## Learning from the work
 
@@ -27,9 +27,9 @@ A reference might suggest a mood or fix a composition the user wants reproduced.
 
 ## Optional references
 
-Draw on any of these if useful, or skip them all. They imply no sequence, required coverage, or extra deliverables.
+Use any of these when a question comes up, or skip them all. No sequence, checklist, or extra deliverable is required.
 
-- [Creative prompts](references/creative-prompts.md) for fresh angles or a second look.
-- [3D reconstruction](references/concept-to-3d.md) for fidelity, uncertain evidence, and visual discrepancies.
-- [Code-driven 3D](references/code-driven-3d.md) for shape, materials, light, motion, and browser delivery.
-- [Interaction](references/code-driven-3d-interaction.md) for what becomes perceptible through action in 2D or 3D.
+- [Creative prompts](references/creative-prompts.md) when an idea feels generic or an edit shifts the focus, mood, or rhythm.
+- [3D reconstruction](references/concept-to-3d.md) for interpreting concept art and surveys or tracing a visual mismatch to the camera, proportions, occlusion, or light.
+- [Code-driven 3D](references/code-driven-3d.md) for editable shapes, materials, motion, glTF handoff, and browser performance, with Three.js examples.
+- [Interaction in 2D and 3D](references/code-driven-3d-interaction.md) for discovery and feedback, picking errors, drag conflicts, or replaying a timing bug.

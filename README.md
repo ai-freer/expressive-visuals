@@ -4,13 +4,13 @@
 
 A skill for conceiving, making, improving, and reviewing visual work across images, web pages, film, animation, interactive pieces, and 3D models and scenes. Routine UI maintenance and purely technical fixes rarely need it.
 
-Hold a shot of an emptying platform a few seconds longer and we might notice someone still waiting. Leave with the train and we experience the other side of that parting. **The way we look can carry meaning of its own.**
-
 ## What changed in 2.0
 
 The [core skill](SKILL.md) keeps expressiveness, *yijing* (意境), and 信达雅 (fidelity, clarity, elegance) as invitations to think about content, form, and the viewer. Each work can pose its own questions about what to convey faithfully, what should become clear, and what gives the form its force. The maker can challenge those aesthetic premises too.
 
 Within the user’s goals and constraints, a story, a material, a technical experiment, or an accident might be the starting point. The maker can discover a direction in the work and choose tools, methods, and checks to suit it. Three.js remains the main example in the modeling guide. A still can be made directly in whichever medium fits.
+
+Version 2.0.1 moves the film example into the optional prompts, makes the guides easier to find by problem, and clarifies what a still image can establish about a 3D scene.
 
 ## Optional references
 
@@ -38,4 +38,4 @@ Compare the same tasks with no skill, with 1.7.1, and with 2.0, keeping the mode
 
 Install this repository as the `expressive-visuals` skill directory in a client that supports `SKILL.md`. In clients that support invocation by name, use `$expressive-visuals`. Discovery and loading depend on the client.
 
-Version 2.0.0 · [MIT License](LICENSE)
+Version 2.0.1 · [MIT License](LICENSE)
