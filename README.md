@@ -2,38 +2,40 @@
 
 [English](README.md) | [中文](README_CN.md)
 
-A heuristic creative skill for work whose value is primarily visual: web pages, interactive pieces, 3D scenes and models, images, video, and animation.
+A skill for conceiving, making, improving, and reviewing visual work across images, web pages, film, animation, interactive pieces, and 3D models and scenes. Routine UI maintenance and purely technical fixes rarely need it.
 
-It prompts across content, form, and viewing. Start from the values, worldview, relationships, and *yijing* (意境, the lingering mood a work evokes) in the source material or concept; find an entry point and axes of change; then consider visual language, shape and space, light and atmosphere, camera, attention, the viewer’s relationship to the work, and how experience unfolds over time. Finally, land the judgment in visible results. Reference study and viewing the actual work can also deepen understanding.
+Hold a shot of an emptying platform a few seconds longer and we might notice someone still waiting. Leave with the train and we experience the other side of that parting. **The way we look can carry meaning of its own.**
 
-These open prompts widen creative choices. Use them as the task requires; there is no need to answer each one, cover them all, or submit a separate analysis document. They preserve the model’s own understanding and creative judgment and do not prescribe a single style or model-specific method.
+## What changed in 2.0
 
-## Choosing a 3D guide
+The [core skill](SKILL.md) keeps expressiveness, *yijing* (意境), and 信达雅 (fidelity, clarity, elegance) as invitations to think about content, form, and the viewer. Each work can pose its own questions about what to convey faithfully, what should become clear, and what gives the form its force. The maker can challenge those aesthetic premises too.
 
-For a poster, typographic page, or film, start with the [creative prompts](SKILL.md#prompts-to-revisit-while-creating). Choose a guide below when its question is open; each stands on its own.
+Within the user’s goals and constraints, a story, a material, a technical experiment, or an accident might be the starting point. The maker can discover a direction in the work and choose tools, methods, and checks to suit it. Three.js remains the main example in the modeling guide. A still can be made directly in whichever medium fits.
 
-| Start with | Use it on its own when… |
+## Optional references
+
+The core skill stands on its own. Each reference can be consulted independently, combined with others, or skipped. No written answers or additional analysis are expected.
+
+| Reference | Where it might help |
 |---|---|
-| [3D Reconstruction: Concept Art and Real-World Sources](references/concept-to-3d.md) | Plan a reconstruction or diagnose a mismatch. For a real product, building, or landmark, start with the records at hand and seek additional primary sources where a dimension, version, or layout remains uncertain and matters to the work; approved art, when available, guides the target view. Use the chosen tool, including Blender. |
-| [Code-driven 3D](references/code-driven-3d.md) | You want to shape a subject, light it, or compose an original scene through code. When the choice of tool is open, try a small Three.js study early, even for a single still. Browser delivery and its costs are covered here too. |
-| [Code-driven 3D Interaction](references/code-driven-3d-interaction.md) | You need to discover what an action lets a viewer perceive or change. A placeholder or an existing model works; the same reasoning can serve a 2D page. |
+| [Creative prompts](references/creative-prompts.md) | Eleven open questions for finding another angle or revisiting content, visual language, attention, and time. |
+| [3D reconstruction](references/concept-to-3d.md) | Distinguishing evidence from inference in concept art and survey records, or diagnosing camera, structure, occlusion, and lighting discrepancies. |
+| [Code-driven 3D](references/code-driven-3d.md) | Exploring relationships between form, material, light, and motion, or addressing editability, browser performance, and delivery. |
+| [Interaction in 2D and 3D](references/code-driven-3d-interaction.md) | Discovering what a viewer can learn through action, or separating problems of control, feedback, and comprehension. |
 
-For a model built in code to match approved art or a documented subject, combine **reconstruction and modeling**. For an original interactive mechanism, use **modeling and interaction**. If an existing scene already has its assets and needs a reveal that starts from an approved frame, use **reconstruction and interaction**. For a walkable landmark built in code, all three can help: recover the site layout from surveys, build the terrain, and test what the visitor discovers along the route. [SKILL.md](SKILL.md#choosing-a-3d-approach) gives a worked choice for each combination.
+## Evaluating 2.0
 
-## Evaluating transfer
+These are possible experiments. Their outcomes for 2.0 are still unknown.
 
-**Reconstruction across styles.** Cross-style transfer remains unproven. An informative trial uses an unfamiliar concept with different visual traits and supplies only the goal, viewing conditions, and necessary constraints, without route hints. Before implementation, the agent identifies the key visual trait and candidate explanations with different predictions. The evidence is a rendered study that captures the trait, a comparison exposing the method’s limits, and a supported decision to retain, revise, or replace the approach. Retaining the original approach is valid when the comparison supports it. Choosing the right problem without user correction matters as much as the final image; a trial in which the user supplies the key diagnosis or route is guided. One result establishes performance on that case, not general capability.
+Compare the same tasks with no skill, with 1.7.1, and with 2.0, keeping the model, tools, budget, and user assistance comparable. Reviewers could judge the work blind before looking at how it was made. Recording any key diagnosis supplied by the user helps distinguish independent work from guided trials.
 
-**Original modeling.** Give the maker a concrete second edit: widen an arch while preserving the adjoining bays and the intended view. Compare what changed, what broke, and how much rework was needed.
-
-**Interaction.** Give a new viewer the piece without a walkthrough. Observe whether they discover the control, perceive its response, and can reproduce the consequence. A replay checks the rule; it cannot tell you what the viewer understood. The interaction guide has not been tested in a production trial.
-
-These are proposed evaluations. To attribute an improvement to the skill, compare the same brief, tools, model, and budget with and without it; keep user assistance comparable and record it.
+- **Open creation.** Specify the subject, audience, and purpose, leaving form and method open. Compare distinctiveness, fit to the brief, and what any extra work contributed to the result.
+- **Reconstruction across styles.** Choose unfamiliar concepts with different visual traits and give the viewing conditions and essential constraints. Did the maker identify the defining quality and respond to discrepancies by retaining, revising, or changing the approach as warranted? One case tells us little about transfer across styles.
+- **Original modeling.** Request a specific revision such as widening one arch while preserving the adjoining bays and the intended view. Compare unintended changes and rework.
+- **Interaction.** Let a first-time viewer explore without a walkthrough. Can they discover the control, perceive its response, and reproduce the consequence? Replay checks the rule. Understanding needs separate evidence.
 
 ## Usage
 
-Install this repository as the `expressive-visuals` skill directory in any client that supports `SKILL.md`. In clients that support invocation by name, use `$expressive-visuals`. Discovery and loading depend on the client.
+Install this repository as the `expressive-visuals` skill directory in a client that supports `SKILL.md`. In clients that support invocation by name, use `$expressive-visuals`. Discovery and loading depend on the client.
 
-Current version: 1.7.1.
-
-License: [MIT](LICENSE).
+Version 2.0.0 · [MIT License](LICENSE)

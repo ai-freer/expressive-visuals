@@ -1,34 +1,49 @@
-# Code-driven 3D Interaction
+# Interaction in 2D and 3D
 
-Use this guide when something becomes understandable, surprising, or felt **because the viewer acts**. A reader might turn a crank to discover why a mechanism pauses, choose a path to see what a hillside concealed, or hear a response that tells them their timing mattered. Each calls for a different relationship between action and consequence. A single control can be enough.
+What can someone discover, change, or feel because they act? It might be the instant a mechanism pauses, the view behind a hill, or a sound that tells them their timing mattered. A single gesture can carry the idea. A whole field of small, unpredictable responses can also be the point.
 
-Start with the smallest thing the viewer can affect: a block, a diagram, or a part in a finished model. For a 2D page, the same action may work with an HTML control and a drawing. If its shape or pivot needs work, see [Code-driven 3D](code-driven-3d.md); if the experience depends on matching an approved view or a real site, use the [reconstruction guide](concept-to-3d.md) to establish what must hold as the viewer moves. Three.js can stage the interaction inside an ordinary HTML page. Use depth where position, occlusion, or contact carries meaning; a caption, button, or diagram can do the rest.
+When the value of an interaction is uncertain, a block, a drawing, or an existing model can be enough to try it. An HTML control may suit a diagram. Depth can earn its place through occlusion, contact, or the viewer’s position. Sometimes the behavior only makes sense with the final sound, texture, or scale.
 
-## What code contributes to the experience
+## What can code contribute?
 
-| Case and observed mechanism | A decision to carry into another piece |
+Code can generate a form, coordinate things that belong together, or stage what the viewer notices. A hand-modeled instrument can owe much of its expressiveness to the timing of its response.
+
+| Observed example | An idea it suggests for another work |
 |---|---|
-| In [The Clockmaker’s Heart](https://claude.ai/artifact/6MjtQjf4ee1ZZjEpafaEpa), individual mechanical parts have anchors and inspection views. A viewer moves from the figure to the part that needs attention. | In a web exhibit, attach the detail view to the component. Keep a recognizable neighbor in frame so a close-up also explains *where this belongs*. Move the component in a revision and see whether the view still works. |
-| In [Tidewright](https://claude.ai/artifact/JTgyEMn7sn1q2riWrMb7D4), the rendered sea and the boat’s motion use corresponding wave calculations. The work uses custom WebGL2. | Share the physical quantity that matters. An interactive tide diagram could derive the waterline and a float’s height from the same tide control. Scrub backward or stop: their relationship should still hold. The idea transfers without adopting the renderer. |
-| In [Saltline](https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp), cutting a relay makes its beacon flicker out, advances the objective count, and, on the last relay, changes the instruction to extraction. These connections are visible in the embedded legacy build. | In an annotated model, let the set of inspected parts drive both the marks on the model and the overview. Reopening a part should show its detail again without counting it twice. |
-| In [Guizang’s 雾锁山门](https://github.com/op7418/guizang-game-skill/tree/21683d9e00bd3736efe52f78d8380debbd2af3d3), a successful parry changes stamina and triggers sound, flash, and camera response in the same decision. The parry sound layers pitched samples with a synthesized tone; the author also describes solving limb positions for custom moves on a rig. | Code can shape a response as well as time it. In a virtual instrument, a finger crossing a string during a strum could excite a vibration whose strength follows the stroke. Touch and pointer input can both express the crossing. |
+| In [The Clockmaker’s Heart](https://claude.ai/artifact/6MjtQjf4ee1ZZjEpafaEpa), individual parts have anchors and inspection views. | A close-up attached to a component can follow it through revisions. A recognizable neighbor in frame can tell the viewer where the detail belongs. |
+| [Tidewright](https://claude.ai/artifact/JTgyEMn7sn1q2riWrMb7D4) uses corresponding wave calculations for the rendered sea and boat motion in custom WebGL2. | The waterline and a float’s height could share one tide control. Their relationship could survive a pause or a backward scrub in any renderer. |
+| In the embedded legacy build of [Saltline](https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp), cutting a relay extinguishes its beacon, advances the count, and on the last relay changes the objective. | A set of inspected parts could drive marks on a model and its overview. A visitor could reopen a detail without counting it twice. |
+| In [Guizang’s 雾锁山门](https://github.com/op7418/guizang-game-skill/tree/21683d9e00bd3736efe52f78d8380debbd2af3d3), the same event changes stamina and triggers a flash, camera response, and sound layered from pitched samples and a synthesized tone. | A virtual instrument could respond to each string crossing during a strum. Stroke strength could shape the sound and vibration together, whether the input came from touch or a pointer. |
 
-Three different jobs recur: **generate** what can be described economically, **coordinate** things that must agree, and **stage** what the viewer notices. A work can benefit from any one of them. An entirely hand-modeled instrument can still owe its expressiveness to the timing of its response. A procedurally generated instrument can still be a better still than an interaction.
+## Could the viewer feel a pause?
 
-## Make one consequential action
+A drawing can show the profile of a cam. Turning a crank can let someone discover that the follower sometimes stands still while the shaft turns. An index mark on the shaft gives the eye something to track during that pause.
 
-Consider a web page about a cam that lifts a follower. The profile is easy to see in a drawing; what is harder to see is how the follower can remain still while the shaft continues to turn. Give the reader just the crank. For this example, use a pointed follower moving along a line through the shaft center: its tip meets the rotated outline on that line. Mark a constant-radius arc centered on the shaft. While that arc passes the tip, the mark moves but the follower stays still. A roller or flat-faced follower has a different contact geometry; do not place its center or face by this same radius rule.
+In one simple model, a pointed follower moves along a line through the shaft center. Its tip touches the rotating outline on that line. As a constant-radius arc centered on the shaft passes the tip, a mark on the arc moves and the follower stays still. Extending the arc lengthens the angular span of the dwell. Roller and flat-faced followers have different contact geometry, so this radius rule does not locate their centers or faces.
 
-Make the handle recognizable and give it a generous hit area. Viewed face-on, dragging around the pivot can turn the crank by the change in pointer angle; crossing the angle wrap should not reverse a whole turn. Ignore jitter very near the pivot. Once the handle has the drag, let it keep it until release or cancellation so orbit controls cannot steal the motion. For a touch exhibit, test a thumb at the displayed size; for keyboard use, a focusable pair of turn controls can change the same angle. With reduced motion, keep the positional change that explains the mechanism and omit automatic spins or camera sweeps.
+### Is the difficulty in finding, operating, or interpreting the control?
 
-Watch a first-time reader before offering instructions. Did they **find the handle**, **notice the response**, and **discover the pause**? Those failures call for different edits. A shaft index mark can distinguish a real dwell from a frozen page; a bigger hit area cannot. Measure time to the first effective input if it feels unresponsive. Then extend the constant-radius arc: its mark and angular span of dwell should change together, and the tip should stay in contact. If a labeled drawing communicates the relationship just as well, keep the drawing.
+Someone might miss the handle, lose control of it, or turn it successfully and mistake the pause for a frozen page. Those problems suggest different edits.
 
-## Try the action between its endpoints
+- **Discovery.** Shape, placement, and a response to proximity can make the handle inviting. Seeing a new viewer encounter the piece without instructions can reveal cues the maker takes for granted.
+- **Control.** A generous hit area can help at thumb size. For a face-on view, signed changes in pointer angle around the pivot can drive rotation. Wrapping the angle difference avoids a sudden full turn at the boundary. Ignoring jitter near the center and keeping the drag until release or cancellation can prevent jumps and conflicts with orbit controls.
+- **Access.** Focusable turn controls can share the same angle with pointer input. A reduced-motion presentation can keep the positional change that explains the mechanism while dropping automatic spins or camera sweeps.
+- **Interpretation.** A moving index mark can make the dwell legible. A larger hit area would do little for this particular problem. If the response feels late, time to the first effective input may help locate the delay.
 
-Stop halfway through a rowing stroke. The oar should stay in the rower’s hand while a ripple already on the water continues to spread. Reverse the stroke, or leave the tab and return: does the piece resume where the viewer expects, or does the boat jump? These moments distinguish effects that follow the current pose from effects that continue after an event.
+A 3D exhibit adds another choice. Should the glass in front of a lid intercept a visitor’s touch? A Three.js [raycaster](https://threejs.org/docs/pages/Raycaster.html) can use the active camera and normalized pointer coordinates within the canvas viewport to return intersections nearest first. The glass might be the first hit. Whether it blocks selection depends on the experience.
 
-When timing affects the outcome, a useful comparison starts from the same state, injects inputs at the same steps, and stops at the same step number. Guizang’s published build exposes `window.G.press` and `window.G.step`, and accepts `?stage=boss` to choose a starting situation. These are useful debugging hooks. For a controlled replay, let the test advance the simulation while the live loop is paused; otherwise it can add updates between test inputs. A crank exhibit may need only a saved start angle and a recorded sequence of pointer positions. Replay a reversal across the dwell boundary and compare the shaft angle, contact, and visible response with the same moment on the previous run.
+## What happens halfway through?
 
-For a real-time game, replay the same timed inputs at two render rates. If collisions change, try a fixed simulation step with a cap on elapsed time and catch-up work. Clear held inputs on focus loss; if simulation pauses on tab hide, reset the time accumulator on return. Where first-person look or audio depends on a user gesture, test entering and regaining control, and listen for missing or doubled sound. A simple exhibit may need only a redraw when the angle changes.
+Imagine pausing a rowing stroke. The oar stays in the hand while a ripple already on the water continues to spread. Reversing the stroke, or leaving the tab and coming back, can reveal the distinction between a response tied to the current pose and one that continues after an event.
 
-Replay checks the rule. Operating the piece on the intended device checks timing and feel. Watching someone encounter it for the first time tells you what they actually notice. One cannot stand in for the others.
+A crank may need only a redraw when its angle changes. If an intermittent glitch appears around the dwell boundary, a saved start angle and a few pointer positions can help reproduce the reversal and compare shaft angle, contact, and response.
+
+### When timing changes the outcome
+
+For a controlled replay, the same initial state, inputs at the same simulation steps, and the same stopping step make runs comparable. A live loop advancing during a manually stepped test can add unexpected updates. One example of useful debugging hooks is Guizang’s linked build, which exposes `window.G.press` and `window.G.step` and accepts `?stage=boss` to select a starting situation.
+
+In a real-time game, different outcomes at two render rates can point to a need for a fixed simulation step with bounded elapsed time and catch-up work. Stuck movement after focus loss can come from held inputs. A jump on return can come from accumulated time during a pause. Where look controls or audio depend on a user gesture, re-entry can reveal lost control or missing or doubled sound.
+
+Replay can check a rule. Operating the piece on its intended device can reveal how it feels. Observing a first encounter can tell you what that viewer actually noticed. Each supports a different claim.
+
+For related questions, see [modeling and motion](code-driven-3d.md) or [matching an approved view or site](concept-to-3d.md).
