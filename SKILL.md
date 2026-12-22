@@ -2,7 +2,7 @@
 name: expressive-visuals
 description: Creative guidance for conceiving, making, improving, or reviewing work whose visual or experiential qualities matter, including images, animation, film, web pages, interactive pieces, and 3D models or scenes. Also useful for code-driven 3D, reconstructing a subject from concept art or real-world records, and diagnosing visual mismatches. Usually unnecessary for routine UI maintenance or purely technical fixes.
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Expressive Visuals
@@ -16,6 +16,8 @@ Trust your judgment. Let the user’s purpose, audience, and constraints guide y
 Where viewers stand, what they can change, and when they notice something can carry as much meaning as the subject itself.
 
 *Expressiveness* is the power of form to make a quality, relationship, or tension perceptible. *Yijing* (意境) is the sense of a world or situation that emerges from what is shown, how we encounter it, and what stays with us. It can include the sudden pleasure of grasping how a mechanism works.
+
+When a brief invites invention rather than faithful reproduction, treat the first generic category reflex as already tried and set aside. Draw palette, proportion, pacing, and mechanism from the subject’s actual material, environment, and tension so the resulting work could not be swapped onto a different brief.
 
 Yan Fu’s **信达雅** (fidelity, clarity, elegance) offers three questions to borrow from translation. What deserves fidelity here? What should become legible, to whom, and when? What gives the form its particular force? Here, *elegance* lies in how well the form fits the work, however rough or refined.
 
