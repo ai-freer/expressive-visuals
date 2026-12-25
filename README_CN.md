@@ -38,4 +38,4 @@
 
 将本仓库作为 `expressive-visuals` 技能目录安装到支持 `SKILL.md` 的客户端。支持按名称调用时可使用 `$expressive-visuals`。发现与加载方式由客户端决定。
 
-版本 2.0.1 · [MIT 许可证](LICENSE)
+版本 2.0.1 · [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)
