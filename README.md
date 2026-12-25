@@ -38,4 +38,4 @@ Compare the same tasks with no skill, with 1.7.1, and with 2.0, keeping the mode
 
 Install this repository as the `expressive-visuals` skill directory in a client that supports `SKILL.md`. In clients that support invocation by name, use `$expressive-visuals`. Discovery and loading depend on the client.
 
-Version 2.0.1 · [MIT License](LICENSE)
+Version 2.0.1 · [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
